@@ -1,0 +1,44 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.2, pytest-9.2.0, pluggy-1.7.0 -- /usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /working_dir/c_1ac9b5e6aa34930f/artifacts/file_generation/ttl=63d/intermediate/ClassID_GroupID_StudentID
+plugins: anyio-4.14.2
+collecting ... collected 26 items
+
+tests/test_security.py::test_T01_valid_login_succeeds PASSED             [  3%]
+tests/test_security.py::test_T02_incorrect_password_generic_error PASSED [  7%]
+tests/test_security.py::test_T03_disabled_account_rejected PASSED        [ 11%]
+tests/test_security.py::test_T04_reuse_session_after_logout_rejected PASSED [ 15%]
+tests/test_security.py::test_T05_inspect_user_table_no_plaintext_passwords PASSED [ 19%]
+tests/test_security.py::test_T06_student_views_own_grade PASSED          [ 23%]
+tests/test_security.py::test_T07_student_idor_other_student_rejected PASSED [ 26%]
+tests/test_security.py::test_T08_student_direct_grade_modification_rejected PASSED [ 30%]
+tests/test_security.py::test_T09_lecturer_views_assigned_course_roster PASSED [ 34%]
+tests/test_security.py::test_T10_lecturer_modifies_grade_in_assigned_course PASSED [ 38%]
+tests/test_security.py::test_T11_lecturer_modifies_grade_in_unassigned_course_rejected PASSED [ 42%]
+tests/test_security.py::test_T12_registrar_creates_enrollment PASSED     [ 46%]
+tests/test_security.py::test_T13_registrar_modifies_grade_rejected PASSED [ 50%]
+tests/test_security.py::test_T14_auditor_reads_logs PASSED               [ 53%]
+tests/test_security.py::test_T15_auditor_modifies_student_record_rejected PASSED [ 57%]
+tests/test_security.py::test_T16_admin_assigns_role_logged PASSED        [ 61%]
+tests/test_security.py::test_T17_admin_views_grades_without_other_role_rejected PASSED [ 65%]
+tests/test_security.py::test_T18_parameterized_queries_block_sql_metacharacters PASSED [ 69%]
+tests/test_security.py::test_T19_html_output_encoding_prevents_script_execution PASSED [ 73%]
+tests/test_security.py::test_T20_rejected_privileged_action_appears_in_audit_log PASSED [ 76%]
+tests/test_security.py::test_T21_audit_log_append_only_db_triggers PASSED [ 80%]
+tests/test_security.py::test_T22_audit_logs_never_contain_secrets_or_passwords PASSED [ 84%]
+tests/test_security.py::test_T23_multi_role_union_respects_course_scope PASSED [ 88%]
+tests/test_security.py::test_T24_server_side_grade_range_validation PASSED [ 92%]
+tests/test_security.py::test_T25_disabling_account_immediately_revokes_active_sessions PASSED [ 96%]
+tests/test_security.py::test_T26_audit_log_hash_chain_integrity PASSED   [100%]
+
+=============================== warnings summary ===============================
+../../../../../../../opt/spark/local/lib/python3.11/dist-packages/anyio/pytest_plugin.py:14
+  /opt/spark/local/lib/python3.11/dist-packages/anyio/pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.
+  The CallSpec2 alias will be removed in pytest 10.
+  Update imports to use CallSpec instead.
+  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed
+    from _pytest.python import CallSpec2
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+======================== 26 passed, 1 warning in 4.07s =========================
