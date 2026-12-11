@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}University Records System{% endblock %}</title>
+  <style>
+    :root {
+      --primary: #1b365d;
+      --accent: #0f766e;
+      --danger: #b91c1c;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.5;
+    }
+    header {
+      background: var(--primary); color: #fff; padding: 14px 24px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    header a { color: #fff; text-decoration: none; font-weight: 700; font-size: 1.1rem; }
+    nav { display: flex; gap: 14px; align-items: center; font-size: 0.92rem; }
+    nav a { color: #e2e8f0; font-weight: 500; }
+    main { max-width: 1080px; margin: 28px auto; padding: 0 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 8px; padding: 20px; margin-bottom: 20px;
+    }
+    h1, h2, h3 { margin-top: 0; color: var(--primary); }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 0.94rem; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--border); }
+    th { background: #f1f5f9; color: var(--primary); }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 0.8rem; font-weight: 600; background: #e0f2fe; color: #075985;
+      margin-right: 4px;
+    }
+    .badge-danger { background: #fee2e2; color: #991b1b; }
+    .badge-ok { background: #dcfce7; color: #166534; }
+    .alert { padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; }
+    .alert-err { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+    .alert-ok { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+    input, select, button {
+      padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px;
+      font-size: 0.94rem;
+    }
+    button {
+      background: var(--primary); color: #fff; border: none; cursor: pointer; font-weight: 600;
+    }
+    button.secondary { background: var(--accent); }
+    button.danger { background: var(--danger); }
+    .inline-form { display: inline-flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="{{ url_for('dashboard') }}">University Records System</a>
+    {% if g.user %}
+    <nav>
+      <span>{{ g.user.username }} ({{ g.user.roles|sort|join(', ') }})</span>
+      <a href="{{ url_for('dashboard') }}">Dashboard</a>
+      <form method="post" action="{{ url_for('logout') }}" style="margin:0;">
+        <button type="submit" class="danger" style="padding:6px 12px;">Logout</button>
+      </form>
+    </nav>
+    {% endif %}
+  </header>
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

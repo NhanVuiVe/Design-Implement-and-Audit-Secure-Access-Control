@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Registrar Panel - University Records System{% endblock %}
+{% block content %}
+{% if message %}<div class="alert alert-ok">{{ message }}</div>{% endif %}
+{% if error %}<div class="alert alert-err">{{ error }}</div>{% endif %}
+
+<div class="card">
+  <h2>Student Records Search</h2>
+  <form method="get" action="{{ url_for('registrar_panel') }}" class="inline-form">
+    <input name="q" type="text" value="{{ query }}" placeholder="Search student code or name..." style="min-width:260px;">
+    <button type="submit">Search</button>
+  </form>
+  <table>
+    <thead>
+      <tr><th>Code</th><th>Full Name</th><th>Major</th><th>Email</th><th>Phone</th><th>Record</th></tr>
+    </thead>
+    <tbody>
+      {% for s in students %}
+      <tr>
+        <td>{{ s.student_code }}</td>
+        <td>{{ s.full_name }}</td>
+        <td>{{ s.major }}</td>
+        <td>{{ s.email }}</td>
+        <td>{{ s.phone }}</td>
+        <td><a href="{{ url_for('view_student_record', student_id=s.id) }}">View</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Create Course Enrollment</h2>
+  <form method="post" action="{{ url_for('registrar_create_enrollment') }}" class="inline-form">
+    <select name="student_id" required>
+      {% for s in students %}
+      <option value="{{ s.id }}">{{ s.student_code }} — {{ s.full_name }}</option>
+      {% endfor %}
+    </select>
+    <select name="course_id" required>
+      {% for c in courses %}
+      <option value="{{ c.id }}">{{ c.course_code }} — {{ c.title }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="secondary">Enroll Student</button>
+  </form>
+</div>
+{% endblock %}

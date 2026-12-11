@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Student Record - {{ profile.student_code }}{% endblock %}
+{% block content %}
+{% if message %}<div class="alert alert-ok">{{ message }}</div>{% endif %}
+{% if error %}<div class="alert alert-err">{{ error }}</div>{% endif %}
+
+<div class="card">
+  <h2>Student Profile: {{ profile.full_name }} ({{ profile.student_code }})</h2>
+  <p><strong>Major:</strong> {{ profile.major }} | <strong>Email:</strong> {{ profile.email }} | <strong>Phone:</strong> {{ profile.phone }}</p>
+  <p><strong>Address:</strong> {{ profile.address }}</p>
+
+  {% if can_edit_contact %}
+  <h3>Update Contact Information</h3>
+  <form method="post" action="{{ url_for('update_student_contact', student_id=profile.id) }}" class="inline-form">
+    <input name="email" type="email" value="{{ profile.email }}" placeholder="Email" required>
+    <input name="phone" type="text" value="{{ profile.phone }}" placeholder="Phone">
+    <input name="address" type="text" value="{{ profile.address }}" placeholder="Address" style="min-width:240px;">
+    <button type="submit" class="secondary">Save Contact Info</button>
+  </form>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2>Enrollments &amp; Grades</h2>
+  <table>
+    <thead>
+      <tr><th>Course</th><th>Title</th><th>Credits</th><th>Semester</th><th>Score</th><th>Letter</th></tr>
+    </thead>
+    <tbody>
+      {% for row in enrollments %}
+      <tr>
+        <td>{{ row.course_code }}</td>
+        <td>{{ row.title }}</td>
+        <td>{{ row.credits }}</td>
+        <td>{{ row.semester }}</td>
+        <td>{{ row.score if row.score is not none else 'Pending' }}</td>
+        <td>{{ row.letter_grade if row.letter_grade else '-' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Security Audit Logs - University Records System{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Audit Log Integrity Status</h2>
+  <p>
+    Total entries: <strong>{{ total_entries }}</strong> |
+    Hash Chain Verification:
+    {% if chain_ok %}
+      <span class="badge badge-ok">VALID (Tamper-Evident Chain Intact)</span>
+    {% else %}
+      <span class="badge badge-danger">INVALID (Tampering Detected)</span>
+    {% endif %}
+  </p>
+</div>
+
+<div class="card">
+  <h2>Access-Control Configuration (Read-Only)</h2>
+  <table>
+    <thead>
+      <tr><th>Role</th><th>Permitted Operations</th><th>Scope Restriction</th><th>Prohibited</th></tr>
+    </thead>
+    <tbody>
+      {% for p in policy %}
+      <tr>
+        <td><strong>{{ p.role }}</strong></td>
+        <td>{{ p.permitted }}</td>
+        <td>{{ p.scope }}</td>
+        <td>{{ p.prohibited }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="card">
+  <h2>Security Audit Log (Append-Only)</h2>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Timestamp (UTC)</th><th>Acting User</th><th>Event</th><th>Target</th><th>Result</th><th>Details</th></tr>
+    </thead>
+    <tbody>
+      {% for l in logs %}
+      <tr>
+        <td>{{ l.id }}</td>
+        <td>{{ l.timestamp }}</td>
+        <td>{{ l.acting_username }}</td>
+        <td><code>{{ l.event_type }}</code></td>
+        <td>{{ l.target_resource }}</td>
+        <td>
+          <span class="badge {{ 'badge-ok' if l.result == 'SUCCESS' else 'badge-danger' }}">{{ l.result }}</span>
+        </td>
+        <td>{{ l.details }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

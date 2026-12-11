@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}System Administration - University Records System{% endblock %}
+{% block content %}
+{% if message %}<div class="alert alert-ok">{{ message }}</div>{% endif %}
+{% if error %}<div class="alert alert-err">{{ error }}</div>{% endif %}
+
+<div class="card">
+  <h2>Create User Account</h2>
+  <form method="post" action="{{ url_for('admin_create_user') }}" class="inline-form">
+    <input name="username" type="text" placeholder="Username" required>
+    <input name="full_name" type="text" placeholder="Full Name" required>
+    <input name="password" type="password" placeholder="Password (min 8 chars)" required>
+    <button type="submit" class="secondary">Create User</button>
+  </form>
+</div>
+
+<div class="card">
+  <h2>User Accounts &amp; Role Assignments</h2>
+  <table>
+    <thead>
+      <tr><th>ID</th><th>Username</th><th>Full Name</th><th>Status</th><th>Roles</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      {% for u in users %}
+      <tr>
+        <td>{{ u.id }}</td>
+        <td>{{ u.username }}</td>
+        <td>{{ u.full_name }}</td>
+        <td>
+          <span class="badge {{ 'badge-ok' if u.is_active else 'badge-danger' }}">
+            {{ 'Active' if u.is_active else 'Disabled' }}
+          </span>
+        </td>
+        <td>
+          {% for r in u.roles %}<span class="badge">{{ r }}</span>{% endfor %}
+        </td>
+        <td>
+          <form method="post" action="{{ url_for('admin_manage_role', user_id=u.id) }}" class="inline-form">
+            <select name="role">
+              {% for r in roles %}<option value="{{ r.name }}">{{ r.name }}</option>{% endfor %}
+            </select>
+            <select name="action">
+              <option value="assign">Assign</option>
+              <option value="remove">Remove</option>
+            </select>
+            <button type="submit">Apply</button>
+          </form>
+          <form method="post" action="{{ url_for('admin_set_user_status', user_id=u.id) }}" style="display:inline;">
+            <input type="hidden" name="is_active" value="{{ '0' if u.is_active else '1' }}">
+            <button type="submit" class="{{ 'danger' if u.is_active else 'secondary' }}">
+              {{ 'Disable' if u.is_active else 'Enable' }}
+            </button>
+          </form>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Dashboard - University Records System{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>Welcome, {{ user.full_name }}</h1>
+  <p>Assigned roles:
+    {% for r in user.roles|sort %}
+      <span class="badge">{{ r }}</span>
+    {% endfor %}
+  </p>
+</div>
+
+{% if own_student %}
+<div class="card">
+  <h2>Student Portal</h2>
+  <p>Student Code: <strong>{{ own_student.student_code }}</strong></p>
+  <a href="{{ url_for('view_student_record', student_id=own_student.id) }}">View My Profile, Enrollments &amp; Grades</a>
+</div>
+{% endif %}
+
+{% if 'Lecturer' in user.roles %}
+<div class="card">
+  <h2>Assigned Courses (Lecturer)</h2>
+  {% if assigned_courses %}
+  <ul>
+    {% for c in assigned_courses %}
+    <li>
+      <strong>{{ c.course_code }}</strong> — {{ c.title }} ({{ c.semester }}) —
+      <a href="{{ url_for('course_roster', course_id=c.id) }}">Open Roster &amp; Grades</a>
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p>No courses currently assigned.</p>
+  {% endif %}
+</div>
+{% endif %}
+
+{% if 'Registrar' in user.roles %}
+<div class="card">
+  <h2>Registrar Operations</h2>
+  <p><a href="{{ url_for('registrar_panel') }}">Manage Student Records &amp; Course Enrollments</a> |
+     <a href="{{ url_for('list_grades') }}">View All Grades (Read-Only)</a></p>
+</div>
+{% endif %}
+
+{% if 'Security Auditor' in user.roles %}
+<div class="card">
+  <h2>Security Audit Console (Read-Only)</h2>
+  <p><a href="{{ url_for('view_audit_logs') }}">Inspect Security Audit Logs &amp; Access-Control Policy</a></p>
+</div>
+{% endif %}
+
+{% if 'System Administrator' in user.roles %}
+<div class="card">
+  <h2>System Administration</h2>
+  <p><a href="{{ url_for('admin_panel') }}">Manage User Accounts &amp; Role Assignments</a></p>
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}All Grades (Read-Only) - University Records System{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Academic Grades Registry (Read-Only)</h2>
+  <table>
+    <thead>
+      <tr><th>Course</th><th>Title</th><th>Student Code</th><th>Student Name</th><th>Score</th><th>Letter</th><th>Updated</th></tr>
+    </thead>
+    <tbody>
+      {% for row in grades %}
+      <tr>
+        <td>{{ row.course_code }}</td>
+        <td>{{ row.title }}</td>
+        <td>{{ row.student_code }}</td>
+        <td>{{ row.full_name }}</td>
+        <td>{{ row.score }}</td>
+        <td>{{ row.letter_grade }}</td>
+        <td>{{ row.updated_at }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
